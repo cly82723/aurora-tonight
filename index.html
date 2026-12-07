@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14213f">
+<title>Aurora tonight?</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&display=swap">
+<style>
+:root{color-scheme:dark;--wool:#14213f;--deep:#0e1830;--ink:#f1ede2;--soft:#b7c3e0;--line:#34466f;--madder:#ff7358;--ochre:#e9b44c;--knit:'Jersey 15',ui-monospace,monospace;
+--lice:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10'%3E%3Cpath d='M2 2l4 5 4-5' fill='none' stroke='%23f1ede2' stroke-width='2.4' opacity='.55'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}
+html{background:var(--wool);accent-color:var(--madder)}
+body{margin:0;color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+::selection{background:var(--madder);color:var(--deep)}
+:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+main{max-width:34rem;margin:auto;padding:12px 18px calc(92px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1,h2,summary{font-family:var(--knit);font-weight:400;letter-spacing:.02em;text-wrap:balance}
+h1{font-size:1.6rem;line-height:1.1;margin:0}h2{font-size:1.7rem;line-height:1.1;margin:0 0 6px}
+p{margin:6px 0}small,.dim{color:var(--soft)}#msg{font-size:.85rem;margin:0;min-height:1.4em}
+section,details{padding:18px 0 14px;background:var(--lice) top left/12px 10px repeat-x}
+#verdict{background:none;padding:14px 0 6px}
+#word{font:400 clamp(3.6rem,19vw,5.5rem)/.95 var(--knit);margin:0 0 6px}
+#verdict.go #word{color:var(--madder)}#verdict.maybe #word{color:var(--ochre)}
+#why{font-size:1.15rem}#where-to a{display:inline-block;min-height:44px;padding:9px 0}
+#chart{display:block;width:100%;height:auto;margin-top:10px}
+#chart text{fill:var(--soft);font:400 11px var(--knit)}
+#chart path{fill:none;stroke-width:3.2;stroke:#2c3d66}
+#chart .go{stroke:var(--madder)}#chart .maybe{stroke:var(--ink)}#chart .no{stroke:#7f8db4}
+@media (prefers-reduced-motion:no-preference){#chart .on{animation:knit .35s cubic-bezier(.16,1,.3,1) backwards}}
+@keyframes knit{from{opacity:.15}}
+ul{list-style:none;margin:0;padding:0}
+.rows li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.rows li:first-child{border-top:0}
+.tag{font:400 1.3rem/1.2 var(--knit);white-space:nowrap;text-align:right}.tag.go{color:var(--madder)}.tag.maybe{color:var(--ochre)}.tag.no{color:var(--soft)}
+summary{font-size:1.4rem;cursor:pointer;min-height:40px}
+.guide ul{list-style:disc;padding-left:1.2em;max-width:65ch}.guide li{padding:4px 0}
+a{color:var(--ink);text-underline-offset:4px;text-decoration-color:var(--madder);text-decoration-thickness:2px}
+form{display:flex;flex-wrap:wrap;gap:10px}
+input,button{font:inherit;min-height:48px;padding:10px 14px;border:2px solid var(--line);border-radius:4px;background:var(--deep);color:var(--ink);caret-color:var(--madder)}
+input{flex:1 1 10rem;min-width:0}input::placeholder{color:var(--soft)}
+button{cursor:pointer}button:hover{border-color:var(--ink)}
+#night{display:flex;align-items:center;gap:6px;white-space:nowrap}#night[aria-pressed=true]{border-color:var(--madder)}
+nav{position:fixed;inset:auto 0 0 0;display:flex;justify-content:center;background:var(--deep);padding-bottom:env(safe-area-inset-bottom)}
+nav a{flex:1;max-width:8.5rem;min-height:64px;display:grid;place-items:center;font:400 1.4rem var(--knit);color:var(--soft);text-decoration:none;}
+nav a[aria-current]{color:var(--madder);background:var(--lice) top left/12px 10px repeat-x}
+html.red{filter:grayscale(1) brightness(.75) sepia(1) hue-rotate(-50deg) saturate(6)}
+</style>
+</head>
+<body>
+<main>
+<header><h1 id="title">Tromsø</h1><button type="button" id="night" aria-pressed="false" title="Red night mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11z"/></svg>Red</button></header>
+<p id="msg" class="dim" role="status"></p>
+
+<div data-tab="now">
+<section id="verdict" aria-live="polite"><p id="word">Checking…</p><p id="why">Stuck here? This is only a preview. Open the file in Chrome, Edge or Safari.</p></section>
+<p id="where-to"></p>
+<section><h2>Coming dark hours</h2><svg id="chart" role="img" aria-label="Chart loading"></svg><p id="best"></p><small>Taller stitches mean a better chance.</small><ul id="warn" class="rows"></ul></section>
+<details><summary>Why? See the numbers</summary>
+<ul id="now" class="rows"></ul>
+<h2>Do the forecasts agree?</h2><p id="agree"></p><ul id="models" class="rows"></ul>
+</details>
+</div>
+
+<div data-tab="plan" hidden>
+<section><h2>Next 3 nights</h2><small>Cloud forecasts more than 2 days out often change.</small><ul id="nights" class="rows"></ul></section>
+<section><h2>Next 24 hours (dark hours only)</h2><ul id="hours" class="rows"></ul></section>
+</div>
+
+<div data-tab="where" hidden>
+<section><h2>Where is the sky clearer?</h2><small>Average of four forecasts over the next 6 hours. Check road conditions before driving.</small><ul id="spots" class="rows"></ul>
+<p><a id="map" target="_blank" rel="noopener">Watch the moving cloud map</a></p></section>
+<section><h2>Change location</h2><form id="search"><input id="q" placeholder="Search another town" aria-label="Search another town"><button>Go</button><button type="button" id="gps">Use my location</button></form></section>
+</div>
+
+<div data-tab="guide" hidden>
+<details class="guide"><summary>Beginner's guide: what to do</summary>
+<ul>
+<li><b>Go</b>: head out. <b>Maybe</b>: look north from somewhere dark and keep checking. <b>Stay in</b>: cloud, daylight or a quiet sky.</li>
+<li>Get away from street lights. Give your eyes 15 minutes without looking at your phone.</li>
+<li>Look north first, then overhead. Faint aurora can look like a grey-white cloud; your camera will show it green.</li>
+<li>Wait at least an hour. Displays come in bursts. Late evening, around 21:00 to 01:00, is usually best.</li>
+<li>Wear wool layers, a windproof shell, warm boots, a hat and gloves. Wear a reflector by roads.</li>
+<li>Tell someone where you are going. Park only in proper lay-bys.</li>
+</ul></details>
+<details class="guide"><summary>Photo settings</summary>
+<ul>
+<li>Phone: night mode, on a tripod or propped on something solid, flash off.</li>
+<li>Camera: manual focus at infinity, widest lens and aperture, ISO 1600, 5 seconds. Shorten if the aurora moves fast.</li>
+<li>Carry a spare battery in an inside pocket.</li>
+<li>Check the lens for dew or frost now and then, especially during a time-lapse.</li>
+<li>In wind, keep the tripod low and steady.</li>
+<li>Use your phone’s red or dimmest screen so your eyes stay adjusted to the dark.</li>
+</ul></details>
+<details class="guide"><summary>Using Astrospheric as a second opinion</summary>
+<ul>
+<li>Settings → Show KP Index → Always.</li>
+<li>Cloud row: dark blue is clear, white is overcast.</li>
+<li>Aurora Nowcast: press play on the globe. A clock angle near 180° and red is a good sign.</li>
+<li>Its phone app can send aurora alerts.</li>
+<li><a href="https://www.astrospheric.com/?Latitude=69.65&Longitude=18.96&Loc=Tromso" target="_blank" rel="noopener">Open Astrospheric for Tromsø</a></li>
+</ul></details>
+<p><small>This is a rule-of-thumb guide, not a guarantee. Data: NOAA Space Weather Prediction Center and <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Times are local to the chosen place.</small></p>
+</div>
+</main>
+<nav><a href="#now">Now</a><a href="#plan">Plan</a><a href="#where">Where</a><a href="#guide">Guide</a></nav>
+<script>
+const SWPC='https://services.swpc.noaa.gov/',METEO='https://api.open-meteo.com/v1/forecast';
+const TROMSO={name:'Tromsø',lat:69.65,lon:18.96};
+const TROMSO_SPOTS=[['Tromsø city',69.65,18.96],['Ersfjordbotn',69.70,18.62],['Sommarøy',69.63,18.01],['Lyngseidet',69.58,20.22],['Skibotn',69.39,20.27]];
+const RAD=Math.PI/180;
+const MODELS={metno_seamless:'MET Norway',ecmwf_ifs025:'ECMWF (Europe)',icon_seamless:'ICON (Germany)',gfs_seamless:'GFS (USA)'};
+const mean=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):null;
+// Cloud cover at hour i from every model that has a value.
+const clouds=(h,i)=>Object.entries(MODELS).map(([k,label])=>[label,h['cloud_cover_'+k]?.[i]]).filter(([,c])=>c!=null);
+let place=TROMSO,run=0,shown=null,updated='';
+
+async function getJSON(url){
+  const r=await fetch(url,{signal:AbortSignal.timeout(30000)});
+  if(!r.ok)throw new Error(r.status+' from '+url);
+  return r.json();
+}
+const utc=s=>Date.parse(s.endsWith('Z')?s:s+'Z');
+
+function sunAltitude(ms,lat,lon){
+  const d=ms/864e5-10957.5;
+  const g=(357.529+0.98560028*d)*RAD;
+  const L=(280.459+0.98564736*d+1.915*Math.sin(g)+0.02*Math.sin(2*g))*RAD;
+  const e=23.439*RAD;
+  const ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L));
+  const dec=Math.asin(Math.sin(e)*Math.sin(L));
+  const ha=(280.46061837+360.98564736629*d+lon)*RAD-ra;
+  return Math.asin(Math.sin(lat*RAD)*Math.sin(dec)+Math.cos(lat*RAD)*Math.cos(dec)*Math.cos(ha))/RAD;
+}
+function moonAltitude(ms,lat,lon){
+  const d=ms/864e5-10957.5,e=23.439*RAD;
+  const M=(134.963+13.064993*d)*RAD,l=(218.316+13.176396*d+6.289*Math.sin(M))*RAD,b=5.128*Math.sin((93.272+13.22935*d)*RAD)*RAD;
+  const ra=Math.atan2(Math.sin(l)*Math.cos(e)-Math.tan(b)*Math.sin(e),Math.cos(l));
+  const dec=Math.asin(Math.sin(b)*Math.cos(e)+Math.cos(b)*Math.sin(e)*Math.sin(l));
+  const ha=(280.46061837+360.98564736629*d+lon)*RAD-ra;
+  return Math.asin(Math.sin(lat*RAD)*Math.sin(dec)+Math.cos(lat*RAD)*Math.cos(dec)*Math.cos(ha))/RAD;
+}
+const moonLit=ms=>{const age=(((ms-Date.UTC(2000,0,6,18,14))/864e5)%29.530589+29.530589)%29.530589;return Math.round((1-Math.cos(2*Math.PI*age/29.530589))*50);};
+// Approximate magnetic latitude, then the lowest Kp that usually brings aurora there.
+function kpNeeded(lat,lon){
+  const m=Math.asin(Math.sin(lat*RAD)*Math.sin(80.7*RAD)+Math.cos(lat*RAD)*Math.cos(80.7*RAD)*Math.cos((lon+72.7)*RAD))/RAD;
+  return Math.max(0,(66-Math.abs(m))/2);
+}
+// 0 = unlikely, 1 = possible, 2 = good
+const auroraLevel=(kp,need)=>kp-need>=2?2:kp-need>=1?1:0;
+
+function judge({sun,cloud,level}){
+  if(sun>-8)return{v:'no',why:'The sky is too bright.'};
+  if(cloud>=75)return{v:'no',why:'Too cloudy to see the sky.'};
+  if(level===0)return{v:'no',why:'Aurora activity is too weak.'};
+  if(level===2&&cloud<35)return{v:'go',why:'Dark, mostly clear and active.'};
+  return{v:'maybe',why:cloud>=35?'Active enough, but cloudy in places. Hunt for gaps.':'Clear and dark, but activity is modest.'};
+}
+const LABEL={go:'Go',maybe:'Maybe',no:'Stay in'};
+const sky=c=>c<35?'Clear':c<75?'Patchy':'Cloudy';
+// Stitches per hour, 1 to 7.
+const height=x=>x.v==='go'?(x.cloud<15?7:6):x.v==='maybe'?3+(x.cloud<35)+(x.level===2):1;
+function drawChart(list,fmt){
+  const svg=document.getElementById('chart');
+  svg.textContent='';
+  const add=(tag,attrs,text)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));if(text)n.textContent=text;svg.append(n);};
+  const cols=12;
+  svg.setAttribute('viewBox',`0 0 ${cols*20} 100`);
+  list.slice(0,cols).forEach((x,i)=>{
+    for(let j=0;j<7;j++){
+      const on=j<height(x);
+      add('path',{d:`M${i*20+3} ${72-j*11}l7 9l7-9`,class:on?'on '+x.v:'',style:`animation-delay:${j*50+i*15}ms`});
+    }
+    if(i%2===0)add('text',{x:i*20+10,y:96,'text-anchor':'middle'},fmt.format(x.t));
+  });
+  svg.setAttribute('aria-label',list.slice(0,cols).map(x=>`${fmt.format(x.t)} ${LABEL[x.v]}`).join(', ')||'No dark hours coming up');
+}
+
+function row(list,left,right,cls){
+  const li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('span');
+  a.textContent=left;b.textContent=right;
+  if(cls)b.className='tag '+cls;
+  li.append(a,b);document.getElementById(list).append(li);
+}
+function show(v,why,word=v?LABEL[v]:'Can’t tell'){
+  document.getElementById('verdict').className=v;
+  document.getElementById('word').textContent=word;
+  document.getElementById('why').textContent=why;
+}
+const say=t=>document.getElementById('msg').textContent=t;
+
+function ovationAt(data,lat,lon){
+  // Aurora up to about 4° poleward can be seen low on the horizon.
+  const hits=data.coordinates.filter(([x,y])=>Math.abs((((x-lon)%360+540)%360)-180)<=3&&y>=lat-1&&y<=lat+4);
+  return hits.length?Math.max(...hits.map(c=>c[2])):null;
+}
+
+function clear(lat,lon){
+  for(const id of['now','hours','spots','models','nights','warn'])document.getElementById(id).textContent='';
+  document.getElementById('best').textContent='';
+  document.getElementById('agree').textContent='';
+  document.getElementById('where-to').textContent='';
+  document.getElementById('chart').textContent='';
+  document.getElementById('map').href=`https://www.windy.com/${lat.toFixed(2)}/${lon.toFixed(2)}?clouds,${lat.toFixed(2)},${lon.toFixed(2)},8`;
+}
+
+async function load(){
+  const mine=++run,{lat,lon,name}=place,need=kpNeeded(lat,lon);
+  document.getElementById('title').textContent=name;
+  if(shown!==place){
+    clear(lat,lon);
+    show('','Loading the latest data…','Checking…');
+  }
+  const dLon=.45/Math.cos(lat*RAD);
+  const spots=name===TROMSO.name?TROMSO_SPOTS:[[name,lat,lon],['50 km north',lat+.45,lon],['50 km south',lat-.45,lon],['50 km east',lat,lon+dLon],['50 km west',lat,lon-dLon]];
+  const results=await Promise.allSettled([
+    getJSON(`${METEO}?latitude=${lat}&longitude=${lon}&hourly=cloud_cover,temperature_2m,dew_point_2m,apparent_temperature,wind_speed_10m&forecast_days=4&timeformat=unixtime&timezone=auto`),
+    getJSON(SWPC+'products/noaa-planetary-k-index-forecast.json'),
+    getJSON(SWPC+'json/ovation_aurora_latest.json'),
+    getJSON(SWPC+'products/summary/solar-wind-speed.json'),
+    getJSON(SWPC+'products/summary/solar-wind-mag-field.json'),
+    getJSON(`${METEO}?latitude=${spots.map(s=>s[1].toFixed(2))}&longitude=${spots.map(s=>s[2].toFixed(2))}&hourly=cloud_cover&models=${Object.keys(MODELS)}&forecast_hours=6`),
+    getJSON(`${METEO}?latitude=${lat}&longitude=${lon}&hourly=cloud_cover&models=${Object.keys(MODELS)}&forecast_days=4&timeformat=unixtime`)
+  ]);
+  if(mine!==run)return;
+  results.forEach(r=>r.status==='rejected'&&console.warn(r.reason));
+  const[wx,kpData,ova,speed,mag,near,multi]=results.map(r=>r.status==='fulfilled'?r.value:null);
+
+  if(!wx||!kpData){
+    if(shown===place)return say(`Could not refresh. Showing data from ${updated}.`);
+    show('',`Could not load ${!wx?'the weather':'the aurora forecast'}. Check your signal and reload the page.`);return;
+  }
+  clear(lat,lon);
+  if(near){
+    [].concat(near).map((d,i)=>[spots[i][0],mean(d.hourly.time.flatMap((_,j)=>clouds(d.hourly,j).map(c=>c[1])))]).filter(([,c])=>c!==null)
+      .sort((a,b)=>a[1]-b[1]).forEach(([n,c])=>row('spots',n,sky(c),c<35?'go':c<75?'maybe':'no'));
+  }else row('spots','Cloud comparison unavailable','');
+
+  const time=new Intl.DateTimeFormat('en-GB',{weekday:'short',hour:'2-digit',minute:'2-digit',timeZone:wx.timezone});
+  const kps=kpData.map(k=>({t:utc(k.time_tag),kp:Number(k.kp)}));
+  const kpAt=t=>kps.find(k=>t>=k.t&&t<k.t+108e5)?.kp;
+  const now=Date.now(),h=wx.hourly;
+  // Average of the four models, falling back to the single default forecast.
+  const modelsAt=s=>{const i=multi?multi.hourly.time.indexOf(s):-1;return i<0?[]:clouds(multi.hourly,i);};
+  const all=h.time.map((s,i)=>{
+    const t=s*1000;
+    return{t,kp:kpAt(t),sun:sunAltitude(t+18e5,lat,lon),cloud:mean(modelsAt(s).map(c=>c[1]))??h.cloud_cover[i],models:modelsAt(s),dew:h.temperature_2m[i]-h.dew_point_2m[i],temp:h.apparent_temperature[i],wind:h.wind_speed_10m[i]};
+  }).filter(x=>x.t>now-36e5&&x.kp!==undefined&&x.cloud!==null)
+    .map(x=>({...x,level:auroraLevel(x.kp,need)})).map(x=>({...x,...judge(x)}));
+  const hours=all.filter(x=>x.t<now+864e5);
+  if(!hours.length){show('','The forecast has no data for this time. Try again later.');return;}
+
+  const cur=hours[0];
+  const chance=ova&&now-utc(ova['Forecast Time'])<72e5?ovationAt(ova,lat,lon):null;
+  const fresh=d=>d&&now-utc(d[0].time_tag)<36e5?d[0]:null;
+  const v=fresh(speed)?.proton_speed,bz=fresh(mag)?.bz_gsm;
+  // Live readings can raise the forecast level, never lower it.
+  const live=chance>=30||(bz<=-5&&need<1)?2:chance>=10?1:0;
+  const nowState={sun:sunAltitude(now,lat,lon),cloud:cur.cloud,level:Math.max(cur.level,live)};
+  const verdict=judge(nowState);
+
+  row('now','Cloud cover',cur.cloud+'%');
+  row('now','Darkness',nowState.sun>-8?'Too bright':'Dark enough');
+  row('now','Kp forecast (0–9)',cur.kp.toFixed(1));
+  row('now','Live aurora chance',chance===null?'No data':chance+'%');
+  row('now','Solar wind speed',v?`${v} km/s${v>=500?' (fast, good)':''}`:'No data');
+  row('now','Magnetic direction (Bz)',bz===undefined?'No data':`${bz} nT${bz<=-5?' (strong, good)':bz<0?' (slightly good)':' (not helping)'}`);
+  row('now','Moon',`${moonLit(now)}% lit, ${moonAltitude(now,lat,lon)>0?'up':'below the horizon'}`);
+  row('now','Feels like',`${Math.round(cur.temp)} °C, wind ${Math.round(cur.wind)} km/h`);
+  if(cur.dew<=2)row('warn','Check your lens for frost','');
+  if(cur.wind>=25)row('warn','Windy: keep the tripod low','');
+
+  if(cur.models.length>1){
+    cur.models.forEach(([label,c])=>row('models',label,c+'% cloud',c<35?'go':c<75?'maybe':'no'));
+    const v=cur.models.map(c=>c[1]),spread=Math.max(...v)-Math.min(...v);
+    document.getElementById('agree').textContent=spread<=30?'Yes, they broadly agree right now.':'No, they disagree right now. Look at the sky and the cloud map.';
+  }else document.getElementById('agree').textContent='Model comparison unavailable.';
+
+  const dark=hours.filter(x=>x.sun<=-8);
+  dark.forEach(x=>row('hours',`${time.format(x.t)} · ${sky(x.cloud).toLowerCase()}`,LABEL[x.v],x.v));
+  const rank={go:2,maybe:1,no:0};
+  const better=(a,b)=>rank[b.v]-rank[a.v]||b.level-a.level||a.cloud-b.cloud;
+  const best=[...dark].sort(better)[0];
+  // A night runs noon to noon, local time.
+  const day=new Intl.DateTimeFormat('en-GB',{weekday:'long',timeZone:wx.timezone});
+  const nights=new Map();
+  all.filter(x=>x.sun<=-8).forEach(x=>{const k=day.format(x.t-432e5);nights.set(k,[...(nights.get(k)||[]),x]);});
+  [...nights].slice(0,3).forEach(([k,list])=>{
+    const b=[...list].sort(better)[0];
+    row('nights',b.v==='no'?k+' night':`${k} night · try ${time.format(b.t)}`,LABEL[b.v],b.v);
+  });
+  document.getElementById('best').textContent=!best?'No dark hours in the next 24 hours. Aurora can’t be seen in a bright sky.':best.v==='no'?'No promising hour in this forecast. Check again later.':`Best bet: ${time.format(best.t)}`;
+  // Headline: now if it is worth going, otherwise the best later hour.
+  const later=best&&rank[best.v]>rank[verdict.v]&&best.t>now?best:null;
+  const clock=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:wx.timezone});
+  const head=later?later.v:verdict.v;
+  if(head==='no')document.getElementById('warn').textContent='';
+  show(head,later?`Not yet. ${verdict.why}`:verdict.why,later?`${LABEL[head]} at ${clock.format(later.t)}`:head==='go'?'Go now':LABEL[head]);
+  drawChart(dark,new Intl.DateTimeFormat('en-GB',{hour:'2-digit',hourCycle:'h23',timeZone:wx.timezone}));
+  const clearest=document.querySelector('#spots li');
+  if(head!=='no'&&clearest&&clearest.lastChild.textContent!=='Cloudy'){
+    const a=document.createElement('a');
+    a.href='#where';a.textContent=`Clearest sky: ${clearest.firstChild.textContent}`;
+    document.getElementById('where-to').append(a);
+  }
+  shown=place;updated=time.format(now);
+  say('Updated '+updated);
+}
+
+const refresh=()=>load().catch(e=>{console.error(e);show('','Something went wrong reading the data. Reload the page.');});
+const go=p=>{place=p;say('');refresh();};
+
+document.getElementById('search').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const q=document.getElementById('q').value.trim();
+  if(!q)return go(place);
+  try{
+    const hit=(await getJSON('https://geocoding-api.open-meteo.com/v1/search?count=1&name='+encodeURIComponent(q))).results?.[0];
+    if(!hit)return say(`No place called “${q}” found.`);
+    document.getElementById('q').value='';
+    go({name:hit.name===TROMSO.name?TROMSO.name:`${hit.name}, ${hit.country_code}`,lat:hit.latitude,lon:hit.longitude});
+  }catch(err){console.warn(err);say('Search failed. Check your signal.');}
+});
+document.getElementById('night').addEventListener('click',e=>e.currentTarget.setAttribute('aria-pressed',document.documentElement.classList.toggle('red')));
+document.getElementById('gps').addEventListener('click',()=>{
+  if(!navigator.geolocation)return say('This browser can’t share your location.');
+  say('Finding you…');
+  navigator.geolocation.getCurrentPosition(
+    p=>go({name:'My location',lat:p.coords.latitude,lon:p.coords.longitude}),
+    ()=>say('Could not get your location. Search for a town instead.'),{timeout:15000});
+});
+function showTab(){
+  const links=[...document.querySelectorAll('nav a')];
+  const tab=links.find(l=>l.hash===location.hash)?.hash.slice(1)||'now';
+  links.forEach(l=>l.hash==='#'+tab?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current'));
+  document.querySelectorAll('[data-tab]').forEach(el=>el.hidden=el.dataset.tab!==tab);
+  scrollTo(0,0);
+}
+addEventListener('hashchange',showTab);
+showTab();
+go(TROMSO);
+setInterval(()=>document.visibilityState==='visible'&&refresh(),6e5);
+</script>
+</body>
+</html>
